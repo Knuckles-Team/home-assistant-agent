@@ -25,7 +25,7 @@ def get_client():
         except (AuthError, UnauthorizedError) as e:
             raise RuntimeError(
                 "AUTHENTICATION ERROR: The configured credentials were rejected. "
-                f"Please check your HOME_ASSISTANT_TOKEN and HOME_ASSISTANT_URL environment variables. "
+                "Please check your HOME_ASSISTANT_TOKEN and HOME_ASSISTANT_URL environment variables. "
                 f"Error details: {type(e).__name__}"
             ) from e
 

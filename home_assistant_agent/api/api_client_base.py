@@ -41,13 +41,21 @@ class BaseApiClient:
             if isinstance(e, UnauthorizedError):
                 raise e
 
+    def __repr__(self) -> str:  # noqa: D105
+        cred = (
+            f", token={self.token[:6]}****{self.token[-4:]}"
+            if self.token and len(self.token) > 10
+            else ""
+        )
+        return f"<{self.__class__.__name__} base_url={self.base_url!r}{cred}>"
+
     def close(self) -> None:
         """Release transport resources and runtime-only TLS material."""
         self.session.close()
         self.tls_profile.cleanup()
 
     def get_api_status(self) -> dict[str, str]:
-        response = self.session.get(f"{self.base_url}/")
+        response = self.session.get(f"{self.base_url}/", timeout=30)
         if response.status_code == 401:
             raise UnauthorizedError("Invalid token")
         response.raise_for_status()
