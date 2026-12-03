@@ -15,9 +15,10 @@ from types import SimpleNamespace
 from typing import Any
 
 import pytest
-from scion_sdk.ingest import KnowledgeIngest
+from scion_sdk.ingest import AcceptedContract, KnowledgeIngest
 
 from home_assistant_agent.kg_ingest import (
+    CONTRACT,
     ingest_entities,
     ingest_history,
     ingest_registry,
@@ -31,6 +32,9 @@ class _FakeTransport:
     def __init__(self, error: Exception | None = None):
         self.requests: list[Any] = []
         self._error = error
+
+    async def accepted_contract(self, _connector):
+        return AcceptedContract(CONTRACT.digest)
 
     async def source_status(self, _connector, _stream):
         return SimpleNamespace(
