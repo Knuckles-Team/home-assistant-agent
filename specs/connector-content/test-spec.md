@@ -8,3 +8,13 @@ Governing spec: [spec.md](spec.md).
 | T-002 | `CONN-HOME-ASSISTANT-AGENT-CONNECTOR-CONTENT-R002` | `tests/test_action_discovery.py::test_no_action_router_registrars_remain` | The server module defines only `register_kg_tools`. |
 | T-003 | `CONN-HOME-ASSISTANT-AGENT-CONNECTOR-CONTENT-R003` | `tests/test_live_shapes.py::test_service_domain_lists_services_as_a_mapping` | A mapping of services, a state-only logbook record and a panel with its own `url_path` all parse. |
 | T-004 | `CONN-HOME-ASSISTANT-AGENT-CONNECTOR-CONTENT-R004` | `tests/test_ontology_extends_core.py::test_pack_declares_no_core_term` | The served Turtle declares none of the listed core terms. |
+
+## Row test entries
+
+- `CONN-HOME-ASSISTANT-AGENT-CONNECTOR-CONTENT-R005`: `tests/test_scion_0_16.py::test_the_scion_sdk_0_16_line_is_served` — parses pyproject.toml, asserts every scion-sdk requirement holds >=0.16.0,<0.17, reads uv.lock for a resolved 0.16.x scion-sdk, and imports the SDK RefusalError the served refusals ride on.
+
+## Failure modes
+
+| Row | Invalid input | Missing dependency | Concurrency or race | Partial failure | Retry and idempotency | Timeout or limit | Authz boundary | Upgrade, migration, rollback |
+|---|---|---|---|---|---|---|---|---|
+| `CONN-HOME-ASSISTANT-AGENT-CONNECTOR-CONTENT-R005` | n/a: the row reads a manifest and a lock, it takes no input | n/a: the dependency set is fixed by pyproject.toml | n/a: resolution is single-threaded at build time | n/a: the manifest and the lock resolve whole or not at all | n/a: reading them is a pure read | n/a: no I/O beyond the local files | n/a: the row holds no credential | `CONN-HOME-ASSISTANT-AGENT-CONNECTOR-CONTENT-R005` (the bound test fails when a pin leaves the 0.16 line or the lock resolves another line) |
