@@ -41,7 +41,7 @@ class BaseApiClient:
             if isinstance(e, UnauthorizedError):
                 raise e
 
-    def __repr__(self) -> str:  # noqa: D105
+    def __repr__(self) -> str:
         cred = (
             f", token={self.token[:6]}****{self.token[-4:]}"
             if self.token and len(self.token) > 10

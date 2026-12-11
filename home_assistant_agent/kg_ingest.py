@@ -27,8 +27,8 @@ from typing import Any
 
 from scion_sdk.connector_identity import connector_name
 from scion_sdk.ingest import (
-    ContractSource,
     ChangeSet,
+    ContractSource,
     Entity,
     IngestError,
     KnowledgeIngest,
@@ -96,7 +96,7 @@ async def ingest_entities(
         service = ingest or current_ingest()
         receipt = await service.submit(_BINDING, change_set)
         return {"nodes": receipt.affected_count, "edges": receipt.relationship_count}
-    except (IngestError, Exception) as e:  # noqa: BLE001 — engine optional; best-effort
+    except (IngestError, Exception) as e:  # engine optional; best-effort
         logger.warning("KG ingest: knowledge ingest failed: %s", e)
         return None
 
