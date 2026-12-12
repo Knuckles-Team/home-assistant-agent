@@ -40,6 +40,7 @@ async def test_one_typed_tool_per_client_operation():
     assert tools["home_assistant_delete_state"].annotations.destructive_hint is True
 
 
+@pytest.mark.spec("CONN-HOME-ASSISTANT-AGENT-CONNECTOR-CONTENT-R002")
 def test_no_action_router_registrars_remain():
     """The server module registers only the KG ingest tools; the SDK serves the rest.
 
