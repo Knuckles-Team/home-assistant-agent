@@ -59,3 +59,28 @@ The fleet operator and the engine rely on this behaviour of ``: its pack adds te
 |---|---|---|---|---|
 | FR-001 | `CONN-HOME-ASSISTANT-AGENT-CONNECTOR-CONTENT-R001` | [plan.md](plan.md) | T-001 | [test-spec.md](test-spec.md) |
 | FR-002 | `CONN-HOME-ASSISTANT-AGENT-CONNECTOR-CONTENT-R004` | plan.md Production caller chain | T-004 | tests/test_ontology_extends_core.py::test_pack_declares_no_core_term |
+
+## Cross-connector use cases
+
+The home-assistant-agent connector's served record classes join with the classes other fleet connectors serve through the identities below. Each competency question joins a class this connector serves with a declared core class the fleet's queries read.
+
+### CQ-1 Which served area records do the fleet's place queries cover?
+
+- Join keys: the served area identity to the place catalog it rolls up onto.
+- OWL: :Area rdfs:subClassOf core:Place.
+- SHACL: every served area resolves to its declared core:Place parent.
+- UQL: SELECT ?x WHERE { ?x a home:Area }.
+
+### CQ-2 Which served sensor reading records do the fleet's observation queries cover?
+
+- Join keys: the served sensor reading identity to the observation catalog it rolls up onto.
+- OWL: :SensorReading rdfs:subClassOf core:Observation.
+- SHACL: every served sensor reading resolves to its declared core:Observation parent.
+- UQL: SELECT ?x WHERE { ?x a home:SensorReading }.
+
+### CQ-3 Which served home assistant service records do the fleet's action queries cover?
+
+- Join keys: the served home assistant service identity to the action catalog it rolls up onto.
+- OWL: :HomeAssistantService rdfs:subClassOf core:Action.
+- SHACL: every served home assistant service resolves to its declared core:Action parent.
+- UQL: SELECT ?x WHERE { ?x a home:HomeAssistantService }.
