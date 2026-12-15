@@ -23,6 +23,33 @@ SOURCES = (
         text_field="state",
         title_field="entity_id",
     ),
+    source_meta(
+        tool="home_assistant_list_devices",
+        source_id="homeassistant-devices",
+        record_type="Device",
+        id_field="id",
+        preset={
+            "doc_type": "home_device",
+        },
+        records_path="",
+        edges=[
+            {
+                "relationship": "hasLinkKey",
+                "target_field": "connections[type=mac].value",
+                "contract": "workload-inventory-link",
+                "role": "peer",
+            },
+            {
+                "relationship": "hasLinkKey",
+                "target_field": "connections[type=mac].value",
+                "contract": "robot-device-link",
+                "role": "peer",
+            },
+        ],
+        server="home-assistant-mcp",
+        text_field="name",
+        title_field="name",
+    ),
 )
 
 SCHEMA_VERSION = 2

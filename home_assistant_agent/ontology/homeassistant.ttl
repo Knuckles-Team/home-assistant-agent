@@ -64,6 +64,23 @@
     rdfs:domain :HomeAssistantService ;
     rdfs:range infra:Entity .
 
+# --- cross-connector link keys ---
+
+:LinkKey a owl:Class ;
+    rdfs:label "link key" ;
+    rdfs:comment "The shared key node of a cross-connector join; two records that reach the same key are the same thing." ;
+    rdfs:subClassOf core:Concept .
+
+:hasLinkKey a owl:ObjectProperty ;
+    rdfs:label "has link key" ;
+    rdfs:comment """Links a Device to the shared key nodes of the workload-inventory-link and
+robot-device-link contracts: the device's hardware-address connection tuple, normalized by each
+contract. A fleet connector that reaches the same hardware address reaches the same key node.""" ;
+    rdfs:subPropertyOf core:sameHost ;
+    rdfs:subPropertyOf core:sameDevice ;
+    rdfs:domain infra:Device ;
+    rdfs:range :LinkKey .
+
 # --- fields (owl:DatatypeProperty) ---
 
 :entityId a owl:DatatypeProperty ;

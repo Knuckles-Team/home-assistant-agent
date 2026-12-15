@@ -84,3 +84,14 @@ The home-assistant-agent connector's served record classes join with the classes
 - OWL: :HomeAssistantService rdfs:subClassOf core:Action.
 - SHACL: every served home assistant service resolves to its declared core:Action parent.
 - UQL: SELECT ?x WHERE { ?x a home:HomeAssistantService }.
+
+### CQ-4 Which served device records do the fleet's hardware-identity queries cover?
+
+- Join keys: the device's hardware-address connection tuple, normalized by each contract it joins.
+- OWL: infra:Device hasLinkKey :LinkKey; hasLinkKey is a sub-property of core:sameHost and core:sameDevice; :LinkKey rdfs:subClassOf core:Concept.
+- SHACL: every served device with a hardware-address tuple has one hasLinkKey edge per joined contract; a device whose address is no key takes no edge.
+- UQL: SELECT ?d ?k WHERE { ?d a infra:Device ; :hasLinkKey ?k }.
+
+The join properties the ontology declares for this question:
+
+- `:hasLinkKey` joins `infra:Device` onto the key class `:LinkKey`, a subclass of the declared core class `core:Concept`; the workload-inventory-link and robot-device-link contracts mint the key each device reaches.

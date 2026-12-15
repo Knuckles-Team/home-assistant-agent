@@ -12,3 +12,4 @@ Each task line reads `- [ ] T001 [P] [US1] <ID>-R012.4 description`. Order is pr
 - [ ] T006 [US1] CONN-HOME-ASSISTANT-AGENT-CONNECTOR-CONTENT-R006.1 Regenerate the client and the served surface from the pinned Home Assistant REST API documentation so the 8 unbound operations are served; bound test `tests/test_surface_contracts.py::test_every_unbound_operation_is_served` (planned).
 - [ ] T007 [US1] CONN-HOME-ASSISTANT-AGENT-CONNECTOR-CONTENT-R007 Serve the surface through the package aggregator: keep the declaration module as the re-export, keep the served surface byte-identical and bind the differential test.
 - [x] T008 [US1] CONN-HOME-ASSISTANT-AGENT-CONNECTOR-CONTENT-R008 Serve the device-registry read (connection tuples) as its own typed tool and bind the test.
+- [x] T009 [US1] CONN-HOME-ASSISTANT-AGENT-CONNECTOR-CONTENT-R009 Declare the peer edges of the workload-inventory-link and robot-device-link contracts on the devices source and bind the test.
