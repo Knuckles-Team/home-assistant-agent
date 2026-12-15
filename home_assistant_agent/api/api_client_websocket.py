@@ -4,12 +4,26 @@ from scion_sdk.exceptions import require_auth
 
 from home_assistant_agent.api.api_client_base import BaseApiClient
 from home_assistant_agent.home_assistant_models import (
+    HAConnection,
+    HADevice,
     HAEntityRegistryDisplay,
     HAExposedEntities,
     HAExtractFromTargetResult,
     HAPanel,
     HAValidateConfigResult,
 )
+
+
+def _connection_entries(pairs: Any) -> list[HAConnection]:
+    """The wire connection tuples as typed entries.
+
+    The device registry serves each device's connections as ``[connection_type,
+    value]`` pairs (for example ``["mac", "aa:bb:cc:dd:ee:ff"]``); the entries
+    are what the declared link edges read (``connections[type=mac].value``).
+    """
+    return [
+        HAConnection(type=str(kind), value=str(value)) for kind, value in pairs or []
+    ]
 
 
 class Api(BaseApiClient):
@@ -94,6 +108,25 @@ class Api(BaseApiClient):
     def get_entity_registry_list_for_display(self) -> HAEntityRegistryDisplay:
         res = self._ws_call({"type": "config/entity_registry/list_for_display"})
         return HAEntityRegistryDisplay(**res)
+
+    @require_auth
+    def list_devices(self) -> list[HADevice]:
+        """Every device of the device registry, with its connection tuples.
+
+        Binds the upstream WebSocket command ``config/device_registry/list``:
+        each entry arrives as the registry's dictionary representation, whose
+        ``connections`` are ``[connection_type, value]`` pairs.
+        """
+        res = self._ws_call({"type": "config/device_registry/list"})
+        return [
+            HADevice(
+                **{
+                    **entry,
+                    "connections": _connection_entries(entry.get("connections")),
+                }
+            )
+            for entry in res
+        ]
 
     @require_auth
     def list_exposed_entities(self) -> HAExposedEntities:

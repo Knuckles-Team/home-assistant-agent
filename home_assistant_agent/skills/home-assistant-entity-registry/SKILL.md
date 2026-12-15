@@ -53,9 +53,10 @@ Each workflow is a tool-use contract in the connector ontology. Run the steps in
 
 1. `home_assistant_get_entity_registry_display` (no parameters) - Get entity registry display.
 2. `home_assistant_get_entity_registry_list_for_display` (no parameters) - Get entity registry list for display.
-3. `home_assistant_list_exposed_entities` (no parameters) - List exposed entities.
-4. `home_assistant_expose_entities` (`assistants`, `entity_ids`, `should_expose`) - Run expose entities.
-5. `home_assistant_expose_or_unexpose_entities` (`assistants`, `entity_ids`, `should_expose`) - Run expose or unexpose entities.
+3. `home_assistant_list_devices` (no parameters) - List the device registry with each device's connection tuples.
+4. `home_assistant_list_exposed_entities` (no parameters) - List exposed entities.
+5. `home_assistant_expose_entities` (`assistants`, `entity_ids`, `should_expose`) - Run expose entities.
+6. `home_assistant_expose_or_unexpose_entities` (`assistants`, `entity_ids`, `should_expose`) - Run expose or unexpose entities.
 
 ### `home-assistant-inspect-target`
 

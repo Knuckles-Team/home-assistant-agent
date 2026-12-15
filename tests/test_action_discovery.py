@@ -28,7 +28,7 @@ async def test_one_typed_tool_per_client_operation():
         if name not in {"close", "get_api_status"}
     }
     assert operations <= set(tools)
-    assert len(operations) == 41
+    assert len(operations) == 42
     assert not [
         name
         for name, tool in tools.items()

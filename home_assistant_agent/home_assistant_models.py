@@ -1,6 +1,6 @@
 from typing import Any
 
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 
 
 class HAConfig(BaseModel):
@@ -83,6 +83,31 @@ class HAEntityRegistryEntry(BaseModel):
 class HAEntityRegistryDisplay(BaseModel):
     entity_categories: dict[int, str]
     entities: list[HAEntityRegistryEntry]
+
+
+class HAConnection(BaseModel):
+    type: str
+    value: str
+
+
+class HADevice(BaseModel):
+    id: str
+    name: str | None = None
+    connections: list[HAConnection] = Field(default_factory=list)
+    area_id: str | None = None
+    configuration_url: str | None = None
+    config_entries: list[str] = Field(default_factory=list)
+    disabled_by: str | None = None
+    entry_type: str | None = None
+    hw_version: str | None = None
+    labels: list[str] = Field(default_factory=list)
+    manufacturer: str | None = None
+    model: str | None = None
+    model_id: str | None = None
+    name_by_user: str | None = None
+    serial_number: str | None = None
+    sw_version: str | None = None
+    via_device_id: str | None = None
 
 
 class HAExposedEntities(BaseModel):

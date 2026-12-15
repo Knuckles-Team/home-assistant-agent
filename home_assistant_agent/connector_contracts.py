@@ -111,6 +111,17 @@ CONTRACTS = (
                 ),
             ),
             ToolStep(
+                "home_assistant_list_devices",
+                params=(),
+                result=("result",),
+                refusals=(
+                    Refusal(
+                        "ACCESS_DENIED", "the credential lacks access to the operation"
+                    ),
+                    Refusal("NOT_FOUND", "the requested record does not exist"),
+                ),
+            ),
+            ToolStep(
                 "home_assistant_list_exposed_entities",
                 params=(),
                 result=("result",),
@@ -684,6 +695,7 @@ LINKS = (
             "home_assistant_expose_or_unexpose_entities",
             "home_assistant_get_entity_registry_display",
             "home_assistant_get_entity_registry_list_for_display",
+            "home_assistant_list_devices",
             "home_assistant_list_exposed_entities",
         ),
         prompts=(

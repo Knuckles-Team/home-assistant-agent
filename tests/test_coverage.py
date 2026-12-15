@@ -61,6 +61,10 @@ class MockWebSocket:
                 self.responses.append(
                     '{"type": "result", "success": true, "result": {"entity_categories": {}, "entities": []}}'
                 )
+            elif msg_type == "config/device_registry/list":
+                self.responses.append(
+                    '{"type": "result", "success": true, "result": []}'
+                )
             elif msg_type == "homeassistant/expose_entity/list":
                 self.responses.append(
                     '{"type": "result", "success": true, "result": {"exposed_entities": {}}}'
