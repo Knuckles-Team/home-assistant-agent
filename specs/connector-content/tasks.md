@@ -13,3 +13,5 @@ Each task line reads `- [ ] T001 [P] [US1] <ID>-R012.4 description`. Order is pr
 - [ ] T007 [US1] CONN-HOME-ASSISTANT-AGENT-CONNECTOR-CONTENT-R007 Serve the surface through the package aggregator: keep the declaration module as the re-export, keep the served surface byte-identical and bind the differential test.
 - [x] T008 [US1] CONN-HOME-ASSISTANT-AGENT-CONNECTOR-CONTENT-R008 Serve the device-registry read (connection tuples) as its own typed tool and bind the test.
 - [x] T009 [US1] CONN-HOME-ASSISTANT-AGENT-CONNECTOR-CONTENT-R009 Declare the peer edges of the workload-inventory-link and robot-device-link contracts on the devices source and bind the test.
+- [ ] T010 [US1] CONN-HOME-ASSISTANT-AGENT-CONNECTOR-CONTENT-R010 Commit the narration source (docs/video/script.json + scene.json) and the scene content digest record.
+- [ ] T011 [US1] CONN-HOME-ASSISTANT-AGENT-CONNECTOR-CONTENT-R011 Bind the contract test, embed the video by release asset URL in README.md and keep the digest record in step with the sources.
