@@ -95,3 +95,5 @@ The home-assistant-agent connector's served record classes join with the classes
 The join properties the ontology declares for this question:
 
 - `:hasLinkKey` joins `infra:Device` onto the key class `:LinkKey`, a subclass of the declared core class `core:Concept`; the workload-inventory-link and robot-device-link contracts mint the key each device reaches.
+
+Cross-repo ID: PIPE-PAGES-R071 (pipelines' video hosting rule — the release-asset publication of CONN-HOME-ASSISTANT-AGENT-CONNECTOR-CONTENT-R011; it resolves against pipelines' main when its hosting PR merges).
