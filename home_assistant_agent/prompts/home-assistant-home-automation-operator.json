@@ -56,6 +56,8 @@
       "approval_required": [
         "home_assistant_call_service",
         "home_assistant_delete_state",
+        "home_assistant_expose_entities",
+        "home_assistant_expose_or_unexpose_entities",
         "home_assistant_fire_event",
         "home_assistant_handle_intent"
       ],

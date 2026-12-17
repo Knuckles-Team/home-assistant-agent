@@ -970,6 +970,16 @@ ROLES = (
 #: What each hand-written tool does: read, write (adds or edits, recoverable) or destructive
 #: (overwrites, deletes, sends, runs code or changes access); served as the tool's annotations.
 EFFECTS = {
+    "home_assistant_components": "read",
+    "home_assistant_config": "read",
+    "home_assistant_expose_entities": "destructive",
+    "home_assistant_expose_or_unexpose_entities": "destructive",
+    "home_assistant_extract_from_target": "read",
+    "home_assistant_status": "read",
+    "home_assistant_subscribe_events": "read",
+    "home_assistant_subscribe_trigger": "read",
+    "home_assistant_unsubscribe_events": "read",
+    "home_assistant_validate_config": "read",
     "home_ingest_history": "write",
     "home_ingest_states": "write",
 }
