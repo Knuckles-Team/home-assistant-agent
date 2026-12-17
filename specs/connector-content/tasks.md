@@ -13,3 +13,7 @@ Each task line reads `- [ ] T001 [P] [US1] <ID>-R012.4 description`. Order is pr
 - [ ] T007 [US1] CONN-HOME-ASSISTANT-AGENT-CONNECTOR-CONTENT-R007 Serve the surface through the package aggregator: keep the declaration module as the re-export, keep the served surface byte-identical and bind the differential test.
 - [x] T008 [US1] CONN-HOME-ASSISTANT-AGENT-CONNECTOR-CONTENT-R008 Serve the device-registry read (connection tuples) as its own typed tool and bind the test.
 - [x] T009 [US1] CONN-HOME-ASSISTANT-AGENT-CONNECTOR-CONTENT-R009 Declare the peer edges of the workload-inventory-link and robot-device-link contracts on the devices source and bind the test.
+- [ ] T010 [US1] CONN-HOME-ASSISTANT-AGENT-CONNECTOR-CONTENT-R010 Home automation operator agent.
+- [ ] T011 [US1] CONN-HOME-ASSISTANT-AGENT-CONNECTOR-CONTENT-R011 Home insights analyst agent.
+- [ ] T012 [US1] CONN-HOME-ASSISTANT-AGENT-CONNECTOR-CONTENT-R012 Home platform administrator agent.
+- [ ] T013 [US1] CONN-HOME-ASSISTANT-AGENT-CONNECTOR-CONTENT-R013 Home Assistant Home-Automation Specialist agent.

@@ -54,6 +54,10 @@ The repository pre-commit hooks apply: `ruff-format`, `connector-standard`, `sec
 
 1. `CONN-HOME-ASSISTANT-AGENT-CONNECTOR-CONTENT-R001`: the home-assistant-mcp console script (scion_sdk.cli:serve) loads the scion_sdk.connector entry point home_assistant_agent:connector (home_assistant_agent/__init__.py:8), and the SDK build_server serves the packaged skills, ontology and prompts as resources and prompts.
 2. `CONN-HOME-ASSISTANT-AGENT-CONNECTOR-CONTENT-R004`: the ontology loader reads `home_assistant_agent/ontology/` at server start; the engine imports the served pack and finds no redeclared core term.
+3. `CONN-HOME-ASSISTANT-AGENT-CONNECTOR-CONTENT-R010`: MCP `prompts/list` -> `home_assistant_agent/prompts/home-assistant-home-automation-operator.json` served by the SDK from the package.
+4. `CONN-HOME-ASSISTANT-AGENT-CONNECTOR-CONTENT-R011`: MCP `prompts/list` -> `home_assistant_agent/prompts/home-assistant-home-insights-analyst.json` served by the SDK from the package.
+5. `CONN-HOME-ASSISTANT-AGENT-CONNECTOR-CONTENT-R012`: MCP `prompts/list` -> `home_assistant_agent/prompts/home-assistant-home-platform-administrator.json` served by the SDK from the package.
+6. `CONN-HOME-ASSISTANT-AGENT-CONNECTOR-CONTENT-R013`: MCP `prompts/list` -> `home_assistant_agent/prompts/home_automation_specialist.json` served by the SDK from the package.
 
 ## Cross-repo seams
 

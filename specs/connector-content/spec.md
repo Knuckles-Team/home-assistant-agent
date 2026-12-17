@@ -42,11 +42,19 @@ The fleet operator and the engine rely on this behaviour of ``: its pack adds te
 
 - **FR-001**: Default content. Rows: `CONN-HOME-ASSISTANT-AGENT-CONNECTOR-CONTENT-R001`.
 - **FR-002**: The pack extends only the core ontology. Rows: `CONN-HOME-ASSISTANT-AGENT-CONNECTOR-CONTENT-R004`.
+- **FR-003**: Home automation operator agent. Rows: `CONN-HOME-ASSISTANT-AGENT-CONNECTOR-CONTENT-R010`.
+- **FR-004**: Home insights analyst agent. Rows: `CONN-HOME-ASSISTANT-AGENT-CONNECTOR-CONTENT-R011`.
+- **FR-005**: Home platform administrator agent. Rows: `CONN-HOME-ASSISTANT-AGENT-CONNECTOR-CONTENT-R012`.
+- **FR-006**: Home Assistant Home-Automation Specialist agent. Rows: `CONN-HOME-ASSISTANT-AGENT-CONNECTOR-CONTENT-R013`.
 
 ## Success Criteria
 
 - **SC-001**: `resources/list` includes `skill://` and `ontology://`; `prompts/list` includes each packaged prompt. Rows: `CONN-HOME-ASSISTANT-AGENT-CONNECTOR-CONTENT-R001`.
 - **SC-002**: The served Turtle declares none of the listed core terms. Rows: `CONN-HOME-ASSISTANT-AGENT-CONNECTOR-CONTENT-R004`.
+- **SC-003**: The prompt `home-assistant-home-automation-operator` is named by exactly one row that states its outcome, tools, changes, approvals and refusals. Rows: `CONN-HOME-ASSISTANT-AGENT-CONNECTOR-CONTENT-R010`.
+- **SC-004**: The prompt `home-assistant-home-insights-analyst` is named by exactly one row that states its outcome, tools, changes, approvals and refusals. Rows: `CONN-HOME-ASSISTANT-AGENT-CONNECTOR-CONTENT-R011`.
+- **SC-005**: The prompt `home-assistant-home-platform-administrator` is named by exactly one row that states its outcome, tools, changes, approvals and refusals. Rows: `CONN-HOME-ASSISTANT-AGENT-CONNECTOR-CONTENT-R012`.
+- **SC-006**: The prompt `home_automation_specialist` is named by exactly one row that states its outcome, tools, changes, approvals and refusals. Rows: `CONN-HOME-ASSISTANT-AGENT-CONNECTOR-CONTENT-R013`.
 
 ## Assumptions
 
@@ -59,6 +67,10 @@ The fleet operator and the engine rely on this behaviour of ``: its pack adds te
 |---|---|---|---|---|
 | FR-001 | `CONN-HOME-ASSISTANT-AGENT-CONNECTOR-CONTENT-R001` | [plan.md](plan.md) | T-001 | [test-spec.md](test-spec.md) |
 | FR-002 | `CONN-HOME-ASSISTANT-AGENT-CONNECTOR-CONTENT-R004` | plan.md Production caller chain | T-004 | tests/test_ontology_extends_core.py::test_pack_declares_no_core_term |
+| FR-003 | `CONN-HOME-ASSISTANT-AGENT-CONNECTOR-CONTENT-R010` | [plan.md](plan.md) | T-005 | [test-spec.md](test-spec.md) |
+| FR-004 | `CONN-HOME-ASSISTANT-AGENT-CONNECTOR-CONTENT-R011` | [plan.md](plan.md) | T-006 | [test-spec.md](test-spec.md) |
+| FR-005 | `CONN-HOME-ASSISTANT-AGENT-CONNECTOR-CONTENT-R012` | [plan.md](plan.md) | T-007 | [test-spec.md](test-spec.md) |
+| FR-006 | `CONN-HOME-ASSISTANT-AGENT-CONNECTOR-CONTENT-R013` | [plan.md](plan.md) | T-008 | [test-spec.md](test-spec.md) |
 
 ## Cross-connector use cases
 
