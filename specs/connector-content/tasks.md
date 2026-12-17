@@ -18,3 +18,4 @@ Each task line reads `- [ ] T001 [P] [US1] <ID>-R012.4 description`. Order is pr
 - [ ] T012 [US1] CONN-HOME-ASSISTANT-AGENT-CONNECTOR-CONTENT-R012 Home platform administrator agent.
 - [ ] T013 [US1] CONN-HOME-ASSISTANT-AGENT-CONNECTOR-CONTENT-R013 Home Assistant Home-Automation Specialist agent.
 - [ ] T014 [US1] CONN-HOME-ASSISTANT-AGENT-CONNECTOR-CONTENT-R014 The connector declares what it provides to the core.
+- [ ] T015 [US1] CONN-HOME-ASSISTANT-AGENT-CONNECTOR-CONTENT-R015 Every hand-written tool states its effect: read, write or destructive.
