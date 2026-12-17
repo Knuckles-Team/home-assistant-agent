@@ -20,6 +20,21 @@ skill whose certification or tool-schema fingerprint does not match the
 installed package. Use the compact/intent-oriented tool surface for delegated
 agents; expose verbose per-operation tools only for compatibility or debugging.
 
+## Tool visibility
+
+Limit the tools a client sees to keep the model context small. The server policy
+comes from the command line or the environment:
+
+- `--tools` / `--toolsets` and `--disabled-tools` / `--disabled-toolsets` on startup,
+  or `MCP_ENABLED_TOOLS` / `MCP_DISABLED_TOOLS`.
+- `MCP_ENABLED_TAGS` / `MCP_DISABLED_TAGS` to select by tag.
+
+On HTTP transports a client may narrow that policy, never widen it, with query
+parameters (`?tools=tool1,tool2`, `?tags=tag1`) or the headers
+`x-mcp-enabled-tools`, `x-mcp-disabled-tools`, `x-mcp-enabled-tags` and
+`x-mcp-disabled-tags`. A malformed filter exposes nothing. These settings are
+implemented by the shared Scion SDK.
+
 ## Runtime values and secrets
 
 - Supply service endpoints, tenant identifiers, credentials, and model keys
